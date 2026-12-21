@@ -12,7 +12,7 @@ from core.i18n import SAMPLE_PROMPTS, detect_language, field_label, t
 from core.pdf_filler import generate_draft_pdf
 from core.profile import EligibilityStatus, Scheme, SchemeEvaluation, UserProfile
 from core.stacking import StackingResult, optimize_benefits
-from core.voice import is_stt_available, synthesize_speech, transcribe_audio
+from core.voice import get_stt_mode, is_stt_available, synthesize_speech, transcribe_audio
 
 st.set_page_config(
     page_title="Haqdaar — Apna haq, apni bhasha mein.",
@@ -547,9 +547,12 @@ def main() -> None:
                 with st.chat_message(msg["role"]):
                     st.markdown(msg["content"])
 
-        # Voice Input (STT via faster-whisper with safe text fallback)
-        if is_stt_available():
+        # Voice Input (local faster-whisper first, Gemini cloud fallback)
+        stt_mode = get_stt_mode()
+        if stt_mode != "none":
             audio_val = st.audio_input(t("voice_input_label", lang), key="mic_recorder")
+            if stt_mode == "cloud":
+                st.caption(t("voice_cloud_privacy_caption", lang))
             if audio_val is not None:
                 audio_bytes = audio_val.getvalue()
                 audio_hash = hashlib.md5(audio_bytes).hexdigest()

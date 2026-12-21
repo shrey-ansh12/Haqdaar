@@ -13,7 +13,7 @@
 6. **In-Memory Hindi/English Draft PDF (`core/pdf_filler.py`):** ReportLab + bundled **Noto Sans Devanagari** font (`assets/fonts/`). Watermarked `"DRAFT - for assistance only. Submit on the official portal."` Missing fields are left blank with hints — never invented.
 7. **Voice + Instant Language Toggle (`core/voice.py`, `core/i18n.py`):** `faster-whisper` STT (optional local install) + `gTTS` MP3 playback with safe text fallbacks; full English ↔ हिन्दी sidebar toggle.
 8. **Offline / Scripted Demo Mode:** Works even without `GEMINI_API_KEY` or internet via a local HI/EN/Hinglish extractor and a 1-click **"Load Sample Conflict Demo"** button in the sidebar.
-9. **Privacy by Design:** Zero personal data persisted on disk or server. Profiles, checklists, PDFs, and TTS audio live solely in session memory (optional local STT creates a short-lived temp WAV deleted immediately in a `finally` block). **Note:** When Live AI mode (`GEMINI_API_KEY`) is enabled, your chat text is sent to the Google Gemini API to extract profile fields and generate explanations.
+9. **Privacy by Design:** Zero personal data persisted on disk or server. Profiles, checklists, PDFs, and TTS audio live solely in session memory (optional local STT creates a short-lived temp WAV deleted immediately in a `finally` block). **Note:** When Live AI mode (`GEMINI_API_KEY`) is enabled, your chat text is sent to the Google Gemini API to extract profile fields and generate explanations; when local `faster-whisper` is unavailable, recorded voice audio (capped at 30s / 2 MB) is sent to Google Gemini for transcription.
 
 ---
 
