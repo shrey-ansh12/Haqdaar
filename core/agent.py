@@ -1,9 +1,9 @@
-"""Claude tool-calling agent for YojanaMitra.
+"""Google Gemini function-calling agent for YojanaMitra.
 
 The LLM is strictly used for profile extraction, explanation, and conversation.
 All eligibility decisions are executed deterministically by `core.eligibility`.
-Includes a local fallback extractor when ANTHROPIC_API_KEY is not configured or
-if the API is temporarily unreachable.
+Includes a local fallback extractor when GEMINI_API_KEY is not configured or
+if the API hits quota/429, 503, timeout, or network errors.
 """
 
 from __future__ import annotations
@@ -29,9 +29,28 @@ from core.stacking import optimize_benefits
 load_dotenv()
 
 try:
-    import anthropic  # type: ignore[import-not-found]
+    from google import genai  # type: ignore[import-not-found]
+    from google.genai import types as genai_types  # type: ignore[import-not-found]
 except ImportError:
-    anthropic = None  # type: ignore[assignment]
+    genai = None  # type: ignore[assignment]
+    genai_types = None  # type: ignore[assignment]
+
+
+def _get_config_value(key: str, default: str = "") -> str:
+    """Read a config value from env vars, falling back to Streamlit secrets."""
+    val = os.getenv(key)
+    if val and val.strip():
+        return val.strip()
+    try:
+        import streamlit as st
+
+        if key in st.secrets:
+            secret_val = str(st.secrets[key]).strip()
+            if secret_val:
+                return secret_val
+    except Exception:
+        pass
+    return default
 
 
 SYSTEM_PROMPT = """You are YojanaMitra, a warm, helpful AI assistant for Indian citizens discovering government schemes (yojanas).
@@ -255,16 +274,16 @@ def extract_profile_fallback(text: str) -> dict[str, Any]:
 
 
 class YojanaMitraAgent:
-    """Orchestrates Claude tool calling with a safe deterministic fallback."""
+    """Orchestrates Google Gemini function calling with a safe deterministic fallback."""
 
     def __init__(self, schemes: list[Scheme] | None = None) -> None:
         self.schemes: list[Scheme] = schemes if schemes is not None else load_schemes()
         self.scheme_map: dict[str, Scheme] = {s.id: s for s in self.schemes}
-        self.api_key: str = os.getenv("ANTHROPIC_API_KEY", "").strip()
-        self.model_name: str = os.getenv("MODEL_NAME", "claude-sonnet-4-20250514").strip()
+        self.api_key: str = _get_config_value("GEMINI_API_KEY", "")
+        self.model_name: str = _get_config_value("MODEL_NAME", "gemini-2.5-flash")
         self.client = (
-            anthropic.Anthropic(api_key=self.api_key)
-            if anthropic is not None and self.api_key
+            genai.Client(api_key=self.api_key)
+            if genai is not None and self.api_key
             else None
         )
 
@@ -470,6 +489,46 @@ class YojanaMitraAgent:
         lines.append(f"\n_{t('disclaimer', lang)}_")
         return "\n".join(lines)
 
+    @staticmethod
+    def _friendly_fallback_prefix(exc: Exception, lang: str) -> str:
+        """Return a friendly EN/HI notice for 429/quota, 503, timeout, or other API failures."""
+        msg = f"{type(exc).__name__}: {exc}".lower()
+        if any(tok in msg for tok in ("429", "quota", "rate limit", "resource_exhausted")):
+            return (
+                "⚠️ Gemini API की सीमा (quota/429) पूरी हो गई है — अभी ऑफ़लाइन नियम इंजन से जांच की गई है।\n\n"
+                if lang == "hi"
+                else "⚠️ Gemini API quota/rate limit (429) was reached — I checked using the offline deterministic rule engine instead.\n\n"
+            )
+        if any(tok in msg for tok in ("503", "unavailable", "overloaded")):
+            return (
+                "⚠️ Gemini सेवा अभी अस्थायी रूप से उपलब्ध नहीं है (503) — ऑफ़लाइन नियम इंजन से जांच की गई है।\n\n"
+                if lang == "hi"
+                else "⚠️ Gemini API is temporarily unavailable (503) — I checked using the offline deterministic rule engine instead.\n\n"
+            )
+        if "timeout" in msg or "timed out" in msg or "deadline" in msg:
+            return (
+                "⚠️ Gemini API का जवाब समय पर नहीं आया (timeout) — ऑफ़लाइन नियम इंजन से जांच की गई है।\n\n"
+                if lang == "hi"
+                else "⚠️ Gemini API timed out — I checked using the offline deterministic rule engine instead.\n\n"
+            )
+        return (
+            "⚠️ AI सेवा अभी उपलब्ध नहीं है — इसलिए मैंने ऑफ़लाइन नियम इंजन से जांच की है।\n\n"
+            if lang == "hi"
+            else f"⚠️ Gemini API was unavailable ({type(exc).__name__}), so I checked using the offline deterministic rule engine.\n\n"
+        )
+
+    def _build_gemini_tools(self) -> Any:
+        """Convert TOOLS schema list into Google GenAI FunctionDeclaration tool."""
+        declarations = [
+            genai_types.FunctionDeclaration(
+                name=tool_def["name"],
+                description=tool_def["description"],
+                parameters_json_schema=tool_def["input_schema"],
+            )
+            for tool_def in TOOLS
+        ]
+        return genai_types.Tool(function_declarations=declarations)
+
     def respond(
         self,
         user_message: str,
@@ -482,17 +541,13 @@ class YojanaMitraAgent:
 
         if self.client is not None:
             try:
-                return self._respond_claude(user_message, history, profile, active_lang)
+                return self._respond_gemini(user_message, history, profile, active_lang)
             except Exception as exc:
                 # Graceful error handling with fallback to deterministic engine
                 fallback_updates = extract_profile_fallback(user_message)
                 updated_profile = profile.merge_updates(fallback_updates)
                 evals = evaluate_all_schemes(updated_profile, self.schemes)
-                prefix = (
-                    "⚠️ AI सेवा अभी उपलब्ध नहीं है, इसलिए मैंने नियम इंजन से जांच की है।\n\n"
-                    if active_lang == "hi"
-                    else f"⚠️ Claude API was unavailable ({type(exc).__name__}), so I checked using the deterministic rule engine.\n\n"
-                )
+                prefix = self._friendly_fallback_prefix(exc, active_lang)
                 reply = prefix + self._build_fallback_reply(updated_profile, evals, fallback_updates, active_lang)
                 return reply, updated_profile, evals
 
@@ -503,61 +558,78 @@ class YojanaMitraAgent:
         reply = self._build_fallback_reply(updated_profile, evals, fallback_updates, active_lang)
         return reply, updated_profile, evals
 
-    def _respond_claude(
+    def _respond_gemini(
         self,
         user_message: str,
         history: list[dict[str, str]],
         profile: UserProfile,
         lang: str,
     ) -> tuple[str, UserProfile, list[SchemeEvaluation]]:
-        messages: list[dict[str, Any]] = [
-            {"role": m["role"], "content": m["content"]}
-            for m in history[-8:]
-            if m.get("role") in ("user", "assistant")
-        ]
+        contents: list[Any] = []
+        for m in history[-8:]:
+            role = m.get("role")
+            text = m.get("content", "")
+            if role in ("user", "assistant") and text:
+                g_role = "model" if role == "assistant" else "user"
+                contents.append(
+                    genai_types.Content(
+                        role=g_role,
+                        parts=[genai_types.Part.from_text(text=text)],
+                    )
+                )
+
         profile_context = f"\n[Current profile JSON: {json.dumps(profile.model_dump(exclude_none=True))}]"
         lang_hint = f"\n[Preferred reply language: {'Hindi' if lang == 'hi' else 'English'}]"
-        messages.append({"role": "user", "content": user_message + profile_context + lang_hint})
+        contents.append(
+            genai_types.Content(
+                role="user",
+                parts=[genai_types.Part.from_text(text=user_message + profile_context + lang_hint)],
+            )
+        )
+
+        config = genai_types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            tools=[self._build_gemini_tools()],
+            temperature=0.2,
+            max_output_tokens=900,
+        )
 
         current_profile = profile
         evaluations = evaluate_all_schemes(current_profile, self.schemes)
         final_text = ""
 
-        # Tool-calling loop (capped to 4 turns for safety)
+        # Function-calling loop (capped to 4 turns for safety)
         for _ in range(4):
-            response = self.client.messages.create(
+            response = self.client.models.generate_content(
                 model=self.model_name,
-                max_tokens=900,
-                system=SYSTEM_PROMPT,
-                tools=TOOLS,
-                messages=messages,
+                contents=contents,
+                config=config,
             )
 
-            tool_results = []
-            text_parts = []
-            for block in response.content:
-                if block.type == "text":
-                    text_parts.append(block.text)
-                elif block.type == "tool_use":
-                    result, current_profile, evaluations = self.execute_tool(
-                        block.name, block.input, current_profile
-                    )
-                    tool_results.append(
-                        {
-                            "type": "tool_result",
-                            "tool_use_id": block.id,
-                            "content": json.dumps(result, ensure_ascii=False),
-                        }
-                    )
-
-            if text_parts:
-                final_text = "\n".join(text_parts).strip()
-
-            if response.stop_reason != "tool_use" or not tool_results:
+            function_calls = getattr(response, "function_calls", None) or []
+            if not function_calls:
+                final_text = (getattr(response, "text", None) or "").strip()
                 break
 
-            messages.append({"role": "assistant", "content": response.content})
-            messages.append({"role": "user", "content": tool_results})
+            # Append model turn (containing function calls)
+            candidates = getattr(response, "candidates", None) or []
+            if candidates and getattr(candidates[0], "content", None) is not None:
+                contents.append(candidates[0].content)
+
+            fn_response_parts = []
+            for fc in function_calls:
+                fc_args = dict(fc.args) if getattr(fc, "args", None) else {}
+                result, current_profile, evaluations = self.execute_tool(
+                    fc.name, fc_args, current_profile
+                )
+                fn_response_parts.append(
+                    genai_types.Part.from_function_response(
+                        name=fc.name,
+                        response=result,
+                    )
+                )
+
+            contents.append(genai_types.Content(role="user", parts=fn_response_parts))
 
         if not final_text:
             final_text = self._build_fallback_reply(current_profile, evaluations, {}, lang)

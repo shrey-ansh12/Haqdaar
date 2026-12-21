@@ -102,3 +102,66 @@ def test_agent_asks_for_missing_state_and_income_instead_of_guessing() -> None:
     assert updated.annual_income is None
     assert "state" in reply.lower()
     assert "annual household income" in reply.lower()
+
+
+def test_gemini_tools_declaration_schema() -> None:
+    agent = YojanaMitraAgent()
+    tool_obj = agent._build_gemini_tools()
+    names = {fd.name for fd in tool_obj.function_declarations}
+    assert {
+        "update_profile",
+        "check_eligibility",
+        "get_scheme_details",
+        "search_schemes_rag",
+        "optimize_benefits",
+        "generate_form_pdf",
+    }.issubset(names)
+
+
+def test_gemini_fallback_429_503_timeout() -> None:
+    from unittest.mock import MagicMock
+
+    agent = YojanaMitraAgent()
+    for err_msg, expected_en, expected_hi in [
+        ("429 RESOURCE_EXHAUSTED quota exceeded", "429", "429"),
+        ("503 Service Unavailable", "503", "503"),
+        ("Request timed out after 30s", "timed out", "timeout"),
+    ]:
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = RuntimeError(err_msg)
+        agent.client = mock_client
+
+        reply_en, prof_en, _ = agent.respond("I am 30 year old farmer from Bihar", [], UserProfile(), lang="en")
+        assert expected_en in reply_en.lower()
+        assert prof_en.age == 30
+
+        reply_hi, _, _ = agent.respond("मैं 30 साल का किसान हूँ बिहार से", [], UserProfile(), lang="hi")
+        assert expected_hi in reply_hi.lower()
+
+
+def test_gemini_function_calling_loop() -> None:
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    agent = YojanaMitraAgent()
+    fc = SimpleNamespace(name="update_profile", args={"age": 25, "state": "Bihar", "occupation": "farmer"})
+    first_resp = SimpleNamespace(
+        function_calls=[fc],
+        candidates=[SimpleNamespace(content=SimpleNamespace(role="model", parts=[]))],
+        text=None,
+    )
+    second_resp = SimpleNamespace(
+        function_calls=[],
+        candidates=[],
+        text="Aap Bihar ke kisan hain. Final eligibility official portal tay karega.",
+    )
+    mock_client = MagicMock()
+    mock_client.models.generate_content.side_effect = [first_resp, second_resp]
+    agent.client = mock_client
+
+    reply, updated, evals = agent.respond("25yo farmer from Bihar", [], UserProfile(), lang="en")
+    assert updated.age == 25
+    assert updated.state == "Bihar"
+    assert updated.occupation == "farmer"
+    assert len(evals) >= 15
+    assert "official portal" in reply.lower()

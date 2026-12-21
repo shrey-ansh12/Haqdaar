@@ -1,4 +1,4 @@
-"""YojanaMitra — Streamlit entry point (Phase 2: Chat + Result Cards)."""
+"""Haqdaar — Streamlit entry point."""
 
 from __future__ import annotations
 
@@ -15,13 +15,13 @@ from core.stacking import StackingResult, optimize_benefits
 from core.voice import is_stt_available, synthesize_speech, transcribe_audio
 
 st.set_page_config(
-    page_title="YojanaMitra | योजनामित्र",
-    page_icon="🇮🇳",
+    page_title="Haqdaar — Apna haq, apni bhasha mein.",
+    page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Simple, high-contrast, mobile-friendly CSS with Hindi (Devanagari) font support
+# Dark theme + amber (#FFB547) polish matching pitch deck, with Hindi font support
 st.markdown(
     """
     <style>
@@ -30,31 +30,55 @@ st.markdown(
         font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
     }
     .hero-banner {
-        background: linear-gradient(135deg, #0b5ed7 0%, #0a369d 100%);
-        color: #ffffff;
-        padding: 1.1rem 1.4rem;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        border: 1px solid #334155;
+        border-left: 5px solid #FFB547;
+        color: #f8fafc;
+        padding: 1.25rem 1.5rem;
         border-radius: 14px;
         margin-bottom: 1rem;
     }
-    .hero-banner h1 { margin: 0; font-size: 1.8rem; color: #fff; }
-    .hero-banner p { margin: 0.25rem 0 0; opacity: 0.92; font-size: 1rem; }
+    .hero-banner h1 { margin: 0; font-size: 2rem; color: #FFB547; letter-spacing: -0.02em; }
+    .hero-tagline { margin: 0.2rem 0 0.35rem; font-size: 1.05rem; font-weight: 600; color: #f8fafc; }
+    .hero-sub { margin: 0; font-size: 0.92rem; color: #cbd5e1; }
     .impact-box {
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 0.65rem 0.9rem;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
         text-align: center;
     }
-    .impact-num { font-size: 1.3rem; font-weight: 700; color: #0b5ed7; }
-    .impact-lbl { font-size: 0.8rem; color: #475569; }
+    .impact-num { font-size: 1.22rem; font-weight: 700; color: #FFB547; }
+    .impact-lbl { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.15rem; }
+    .mode-pill {
+        display: inline-block;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-top: 0.35rem;
+    }
+    .mode-live { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .mode-offline { background: rgba(255, 181, 71, 0.15); color: #FFB547; border: 1px solid rgba(255, 181, 71, 0.45); }
+    .hiw-card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-left: 3px solid #FFB547;
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+        margin-bottom: 0.65rem;
+    }
+    .hiw-title { font-weight: 700; color: #f8fafc; font-size: 0.96rem; margin-bottom: 0.15rem; }
+    .hiw-desc { color: #cbd5e1; font-size: 0.86rem; }
     .scheme-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid #334155;
         border-radius: 12px;
         padding: 0.95rem 1.1rem;
         margin-bottom: 0.75rem;
-        background: #ffffff;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        background: #1e293b;
     }
+    .scheme-card h4 { color: #f8fafc !important; }
+    .scheme-card p { color: #cbd5e1 !important; }
     .badge {
         display: inline-block;
         padding: 0.2rem 0.6rem;
@@ -63,35 +87,38 @@ st.markdown(
         font-weight: 600;
         margin-right: 0.4rem;
     }
-    .badge-eligible { background: #dcfce7; color: #166534; }
-    .badge-maybe { background: #fef9c3; color: #854d0e; }
-    .badge-not_eligible { background: #fee2e2; color: #991b1b; }
-    .badge-cat { background: #e0f2fe; color: #075985; }
-    .badge-conf-high { background: #ede9fe; color: #5b21b6; }
-    .badge-conf-medium { background: #ffedd5; color: #9a3412; }
-    .badge-conf-low { background: #f1f5f9; color: #475569; }
+    .badge-eligible { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .badge-maybe { background: rgba(255, 181, 71, 0.18); color: #fde68a; }
+    .badge-not_eligible { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .badge-cat { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .badge-conf-high { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+    .badge-conf-medium { background: rgba(251, 146, 60, 0.18); color: #fdba74; }
+    .badge-conf-low { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
     .verify-note {
         margin-top: 0.35rem;
         padding: 0.35rem 0.6rem;
         border-radius: 8px;
-        background: #fffbeb;
-        border: 1px solid #fde68a;
-        color: #92400e;
+        background: rgba(255, 181, 71, 0.12);
+        border: 1px solid rgba(255, 181, 71, 0.4);
+        color: #fde68a;
         font-size: 0.8rem;
     }
     .stack-panel {
-        background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-        border: 1.5px solid #86efac;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(255, 181, 71, 0.10) 100%);
+        border: 1.5px solid rgba(52, 211, 153, 0.5);
         border-radius: 14px;
         padding: 0.95rem 1.15rem;
         margin-bottom: 0.85rem;
     }
+    .stack-panel h4 { color: #6ee7b7 !important; }
+    .stack-panel p, .stack-panel div { color: #e2e8f0; }
     .stack-total {
         font-size: 1.35rem;
         font-weight: 700;
-        color: #065f46;
+        color: #FFB547 !important;
         margin: 0.25rem 0;
     }
+    .chip-caption { font-size: 0.78rem; color: #94a3b8; margin-top: 0.25rem; text-align: center; }
     .stButton > button { border-radius: 10px; font-weight: 600; }
     </style>
     """,
@@ -377,7 +404,7 @@ def _render_scheme_card(ev: SchemeEvaluation, scheme: Scheme, lang: str) -> None
             st.download_button(
                 label=f"📄 {t('download_pdf_btn', lang)}",
                 data=pdf_bytes,
-                file_name=f"yojanamitra_draft_{scheme.id}.pdf",
+                file_name=f"haqdaar_draft_{scheme.id}.pdf",
                 mime="application/pdf",
                 use_container_width=True,
                 key=f"pdf_{scheme.id}_{ev.status.value}",
@@ -405,10 +432,22 @@ def main() -> None:
     scheme_map: dict[str, Scheme] = {s.id: s for s in schemes}
     agent: YojanaMitraAgent = st.session_state.agent
 
-    # Sidebar: language toggle, mode, detected profile, privacy note, reset
+    # Sidebar: language toggle, mode badge, detected profile, privacy note, reset
     with st.sidebar:
-        st.markdown(f"### 🇮🇳 {t('app_title', lang)}")
+        st.markdown(f"### {t('app_title', lang)}")
 
+        if agent.is_live_llm:
+            st.markdown(
+                f'<span class="mode-pill mode-live">● {t("sidebar_mode_live", lang)}</span>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(
+                f'<span class="mode-pill mode-offline">● {t("sidebar_mode_fallback", lang)}</span>',
+                unsafe_allow_html=True,
+            )
+
+        st.write("")
         lang_options = {"English": "en", "हिन्दी": "hi"}
         current_label = "हिन्दी" if lang == "hi" else "English"
         picked_label = st.radio(
@@ -424,11 +463,6 @@ def main() -> None:
             st.session_state.lang_manual = True
             st.rerun()
         st.caption(t("lang_auto_note", lang))
-
-        if agent.is_live_llm:
-            st.success(t("sidebar_mode_live", lang))
-        else:
-            st.info(t("sidebar_mode_fallback", lang))
 
         st.divider()
         st.markdown(f"#### {t('sidebar_profile', lang)}")
@@ -454,12 +488,13 @@ def main() -> None:
             _reset_session()
             st.rerun()
 
-    # Hero & Impact Banner
+    # Hero & Stat Cards
     st.markdown(
         f"""
         <div class="hero-banner">
-            <h1>🇮🇳 {t('app_title', lang)}</h1>
-            <p>{t('app_subtitle', lang)}</p>
+            <h1>{t('app_title', lang)}</h1>
+            <p class="hero-tagline">{t('app_tagline', lang)}</p>
+            <p class="hero-sub">{t('app_subtitle', lang)}</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -468,19 +503,19 @@ def main() -> None:
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(
-            f'<div class="impact-box"><div class="impact-num">{len(schemes)}</div>'
-            f'<div class="impact-lbl">{t("impact_schemes", lang)}</div></div>',
+            f'<div class="impact-box"><div class="impact-num">{len(schemes)} {t("impact_schemes", lang)}</div>'
+            f'<div class="impact-lbl">Central Government</div></div>',
             unsafe_allow_html=True,
         )
     with c2:
         st.markdown(
-            f'<div class="impact-box"><div class="impact-num">EN + HI</div>'
-            f'<div class="impact-lbl">{t("impact_languages", lang)}</div></div>',
+            f'<div class="impact-box"><div class="impact-num">{t("impact_languages", lang)}</div>'
+            f'<div class="impact-lbl">{t("impact_languages_sub", lang)}</div></div>',
             unsafe_allow_html=True,
         )
     with c3:
         st.markdown(
-            f'<div class="impact-box"><div class="impact-num">🔒 0</div>'
+            f'<div class="impact-box"><div class="impact-num">{t("impact_privacy", lang)}</div>'
             f'<div class="impact-lbl">{t("impact_privacy_val", lang)}</div></div>',
             unsafe_allow_html=True,
         )
@@ -490,9 +525,12 @@ def main() -> None:
     chip_cols = st.columns(len(SAMPLE_PROMPTS))
     for col, sample in zip(chip_cols, SAMPLE_PROMPTS):
         label = sample["label_hi"] if lang == "hi" else sample["label_en"]
-        if col.button(label, use_container_width=True, key=f"chip_{sample['label_en']}"):
-            _process_user_text(sample["text"])
-            st.rerun()
+        caption = sample["caption_hi"] if lang == "hi" else sample["caption_en"]
+        with col:
+            if st.button(label, use_container_width=True, key=f"chip_{sample['label_en']}"):
+                _process_user_text(sample["text"])
+                st.rerun()
+            st.markdown(f'<div class="chip-caption">{caption}</div>', unsafe_allow_html=True)
 
     st.divider()
 
@@ -568,7 +606,17 @@ def main() -> None:
         st.subheader(f"📋 {t('results_header', lang)}")
         evals: list[SchemeEvaluation] = st.session_state.evaluations
         if not evals:
-            st.info(t("empty_results", lang))
+            st.markdown(f"#### {t('how_it_works_title', lang)}")
+            for n in (1, 2, 3):
+                st.markdown(
+                    f"""
+                    <div class="hiw-card">
+                        <div class="hiw-title">{t(f'hiw_step{n}_title', lang)}</div>
+                        <div class="hiw-desc">{t(f'hiw_step{n}_desc', lang)}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
         else:
             eligible = [e for e in evals if e.status == EligibilityStatus.ELIGIBLE]
             maybe = [e for e in evals if e.status == EligibilityStatus.MAYBE]
