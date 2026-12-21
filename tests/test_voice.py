@@ -48,3 +48,17 @@ def test_synthesize_speech_graceful_fallback_when_unavailable(monkeypatch) -> No
     audio, err = voice.synthesize_speech("Hello YojanaMitra", lang="en")
     assert audio is None
     assert err == "tts_unavailable"
+
+
+def test_normalize_transcript_common_mishearings() -> None:
+    raw = "मैं 19 साल की लडकी हूं, आप से, पापा किसान है, इंकम तुलाएग."
+    norm = voice.normalize_transcript(raw)
+    assert "UP se" in norm
+    assert "income" in norm
+    assert "2 lakh" in norm
+    assert "लड़की" in norm
+
+
+def test_normalize_transcript_does_not_invent_missing_fields() -> None:
+    raw = "मैं 19 साल की हूं"
+    assert voice.normalize_transcript(raw) == "मैं 19 साल की हूं"

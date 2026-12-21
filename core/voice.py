@@ -51,6 +51,39 @@ def _get_whisper_model() -> Any:
     return _WHISPER_CACHE
 
 
+# Small, documented normalisation map for common Hindi/Hinglish Whisper
+# mis-hearings of state names, numbers, and income terms.
+# Applied ONLY to STT transcripts before showing them in the editable box.
+# Does NOT guess or fill missing profile fields.
+TRANSCRIPT_NORMALIZATION_MAP: list[tuple[str, str]] = [
+    # Common Hindi/Hinglish mis-hearings of states
+    (r"आप\s+से", "UP se"),
+    (r"यू\s*पी\s+से", "UP se"),
+    (r"यूपी\s+से", "UP se"),
+    (r"उतर\s+प्रदेश", "उत्तर प्रदेश"),
+    (r"एम\s*पी\s+से", "MP se"),
+    (r"बिहार\s+से", "Bihar se"),
+    # Common Hindi/Hinglish mis-hearings of income & numbers
+    (r"इंकम", "income"),
+    (r"इनकम", "income"),
+    (r"तुलाएग|तुलाक|टू\s*लाख|दो\s*लाख", "2 lakh"),
+    (r"एक\s*लाख|वन\s*लाख", "1 lakh"),
+    (r"तीन\s*लाख|थ्री\s*लाख", "3 lakh"),
+    (r"चार\s*लाख|फोर\s*लाख", "4 lakh"),
+    (r"पांच\s*लाख|पाँच\s*लाख|फाइव\s*लाख", "5 lakh"),
+    # Common missing-nukta spelling
+    (r"लडकी", "लड़की"),
+]
+
+
+def normalize_transcript(text: str) -> str:
+    """Apply conservative regex normalisations to an STT transcript only."""
+    result = text
+    for pattern, replacement in TRANSCRIPT_NORMALIZATION_MAP:
+        result = re.sub(pattern, replacement, result, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", result).strip()
+
+
 def clean_text_for_speech(text: str, max_chars: int = 900) -> str:
     """Strip markdown, URLs, and emojis so gTTS reads cleanly and naturally."""
     cleaned = re.sub(r"https?://\S+", "", text)
@@ -90,7 +123,7 @@ def transcribe_audio(
         transcript = " ".join(seg.text.strip() for seg in segments).strip()
         if not transcript:
             return None, "voice_stt_empty"
-        return transcript, None
+        return normalize_transcript(transcript), None
     except Exception:
         return None, "voice_stt_error"
     finally:

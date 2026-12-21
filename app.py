@@ -118,6 +118,8 @@ def _init_state() -> None:
         st.session_state.doc_checks = {}
     if "last_audio_hash" not in st.session_state:
         st.session_state.last_audio_hash = None
+    if "pending_transcript" not in st.session_state:
+        st.session_state.pending_transcript = ""
     if "audio_cache" not in st.session_state:
         st.session_state.audio_cache = {}
 
@@ -128,6 +130,7 @@ def _reset_session() -> None:
     st.session_state.evaluations = []
     st.session_state.doc_checks = {}
     st.session_state.last_audio_hash = None
+    st.session_state.pending_transcript = ""
     st.session_state.audio_cache = {}
 
 
@@ -517,13 +520,28 @@ def main() -> None:
                     with st.spinner(t("voice_transcribing", lang)):
                         transcript, err_key = transcribe_audio(audio_bytes, lang_hint="hi")
                     if transcript:
-                        st.success(f"🎤 {t('voice_heard_prefix', lang)}: {transcript}")
-                        _process_user_text(transcript)
-                        st.rerun()
+                        st.session_state.pending_transcript = transcript
                     else:
                         st.warning(t(err_key or "voice_stt_error", lang))
         else:
             st.caption(f"🎤 {t('voice_stt_unavailable', lang)}")
+
+        # Editable transcript box so user can correct mis-hearings before sending
+        if st.session_state.pending_transcript:
+            edited = st.text_area(
+                t("voice_edit_label", lang),
+                value=st.session_state.pending_transcript,
+                key="pending_transcript_editor",
+                height=80,
+            )
+            send_col, clear_col = st.columns([2, 1])
+            if send_col.button(f"📤 {t('voice_send_btn', lang)}", use_container_width=True, key="send_transcript_btn"):
+                st.session_state.pending_transcript = ""
+                _process_user_text(edited)
+                st.rerun()
+            if clear_col.button(f"✖ {t('voice_discard_btn', lang)}", use_container_width=True, key="clear_transcript_btn"):
+                st.session_state.pending_transcript = ""
+                st.rerun()
 
         user_input = st.chat_input(t("chat_placeholder", lang))
         if user_input:

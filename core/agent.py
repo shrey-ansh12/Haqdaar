@@ -39,7 +39,7 @@ Strict rules:
 1. Speak in simple, short sentences suitable for rural / first-time users. Match the user's language (Hindi/Hinglish or English).
 2. NEVER decide eligibility yourself. ALWAYS call `update_profile` when the user shares personal facts, ALWAYS call `check_eligibility` to evaluate schemes, and ALWAYS call `optimize_benefits` when recommending combinations or explaining conflicts/overlaps.
 3. NEVER invent schemes, benefit amounts, or URLs. Only use facts returned by tools. Always label monetary totals as "estimated".
-4. Ask AT MOST 2 follow-up questions at a time, focusing only on the highest-impact missing fields returned by `check_eligibility`.
+4. Ask AT MOST 2 follow-up questions at a time. Never guess missing key fields (especially `state` or `annual_income`); always ask the user for them first, then focus on the highest-impact missing fields returned by `check_eligibility`.
 5. If unsure about a scheme detail, say so honestly and point the user to the official source URL.
 6. Always end scheme recommendations with a brief disclaimer that final eligibility is decided by the official government portal.
 7. Do not ask for Aadhaar numbers, PAN numbers, bank account numbers, or passwords.
@@ -445,7 +445,18 @@ class YojanaMitraAgent:
             else:
                 lines.append(f"\n🟡 There are **{len(maybe)} maybe scheme(s)** right now — a bit more info will confirm them.")
 
-        if top_missing:
+        # Ask for missing key fields (state, annual_income) first instead of guessing, max 2 per turn
+        profile_dict = profile.model_dump()
+        missing_key_fields = [
+            f for f in ("state", "annual_income") if profile_dict.get(f) is None
+        ]
+        if missing_key_fields:
+            qs = ", ".join(field_label(f, lang) for f in missing_key_fields[:2])
+            if lang == "hi":
+                lines.append(f"\nसही जांच के लिए कृपया अपनी यह ज़रूरी जानकारी बताएं: **{qs}**?")
+            else:
+                lines.append(f"\nTo check accurately without guessing, could you share your **{qs}**?")
+        elif top_missing:
             impacts = rank_missing_fields_detailed(profile, self.schemes, top_k=2)
             qs = ", ".join(
                 f"{field_label(f, lang)} ({cnt} {'योजनाएं' if lang == 'hi' else 'schemes'})"

@@ -87,3 +87,18 @@ def test_agent_respond_offline_fallback() -> None:
     assert updated.category == "sc"
     assert len(evals) >= 15
     assert "अस्वीकरण" in reply or "Disclaimer" in reply
+
+
+def test_agent_asks_for_missing_state_and_income_instead_of_guessing() -> None:
+    agent = YojanaMitraAgent()
+    agent.client = None
+    reply, updated, _ = agent.respond(
+        "I am a 19 year old student",
+        history=[],
+        profile=UserProfile(),
+        lang="en",
+    )
+    assert updated.state is None
+    assert updated.annual_income is None
+    assert "state" in reply.lower()
+    assert "annual household income" in reply.lower()
