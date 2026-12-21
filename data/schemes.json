@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "pm_kisan",
+    "name_en": "PM-KISAN Samman Nidhi",
+    "name_hi": "पीएम-किसान सम्मान निधि",
+    "category": "farmer",
+    "description_en": "Provides direct income support of ₹6,000 per year in three equal installments of ₹2,000 to eligible landholding farmer families.",
+    "description_hi": "पात्र भूमिधारक किसान परिवारों को ₹2,000 की तीन समान किस्तों में प्रति वर्ष ₹6,000 की सीधी आय सहायता दी जाती है।",
+    "benefits": "₹6,000 per year directly to bank account (3 installments of ₹2,000).",
+    "eligibility_rules": [
+      {
+        "field": "occupation",
+        "operator": "in",
+        "value": [
+          "farmer"
+        ],
+        "label_en": "Applicant should be a farmer",
+        "label_hi": "आवेदक किसान होना चाहिए"
+      },
+      {
+        "field": "owns_agricultural_land",
+        "operator": "==",
+        "value": true,
+        "label_en": "Family owns cultivable agricultural land",
+        "label_hi": "परिवार के पास खेती योग्य कृषि भूमि होनी चाहिए"
+      },
+      {
+        "field": "is_income_tax_payer",
+        "operator": "==",
+        "value": false,
+        "label_en": "Must not be an income tax payer",
+        "label_hi": "आयकर दाता नहीं होना चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Land ownership records (Khatauni/Khasra)",
+        "name_hi": "भूमि स्वामित्व दस्तावेज (खतौनी/खसरा)"
+      },
+      {
+        "name_en": "Bank account passbook (Aadhaar-seeded)",
+        "name_hi": "बैंक पासबुक (आधार लिंक)"
+      }
+    ],
+    "how_to_apply": [
+      "Visit pmkisan.gov.in and click 'New Farmer Registration'.",
+      "Enter Aadhaar number, state, and mobile number for OTP verification.",
+      "Fill land record details and submit for state/patwari verification."
+    ],
+    "apply_url": "https://pmkisan.gov.in/",
+    "source_url": "https://pmkisan.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "occupation",
+      "owns_agricultural_land",
+      "has_bank_account"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": 6000,
+    "conflicts_with": [],
+    "stackable_notes": "Generally stackable with crop insurance (PMFBY), health cover (PM-JAY), and housing (PMAY-G). Estimated baseline (3 x Rs 2,000)."
+  },
+  {
+    "id": "pmfby",
+    "name_en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "name_hi": "प्रधानमंत्री फसल बीमा योजना",
+    "category": "farmer",
+    "description_en": "Provides affordable crop insurance against natural calamities, pests, and diseases from pre-sowing to post-harvest stages.",
+    "description_hi": "प्राकृतिक आपदाओं, कीटों और रोगों से फसल नुकसान के खिलाफ सस्ती फसल बीमा सुरक्षा प्रदान करती है।",
+    "benefits": "Low farmer premium (2% Kharif, 1.5% Rabi, 5% commercial crops) with full sum insured coverage.",
+    "eligibility_rules": [
+      {
+        "field": "occupation",
+        "operator": "in",
+        "value": [
+          "farmer"
+        ],
+        "label_en": "Applicant must be a farmer (owner or tenant/sharecropper)",
+        "label_hi": "आवेदक किसान होना चाहिए (मालिक या बटाईदार)"
+      },
+      {
+        "field": "has_bank_account",
+        "operator": "==",
+        "value": true,
+        "label_en": "Active bank account required for premium/claim",
+        "label_hi": "प्रीमियम और क्लेम के लिए सक्रिय बैंक खाता आवश्यक है"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Land record / tenancy agreement",
+        "name_hi": "भूमि रिकॉर्ड / किरायेदारी समझौता"
+      },
+      {
+        "name_en": "Sowing certificate",
+        "name_hi": "बुवाई प्रमाण पत्र"
+      },
+      {
+        "name_en": "Bank passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Visit pmfby.gov.in and select 'Farmer Corner' > 'Apply for Crop Insurance'.",
+      "Or apply through your nearest bank branch, CSC, or cooperative society before the seasonal cut-off date.",
+      "Upload land and sowing details and pay the subsidized premium."
+    ],
+    "apply_url": "https://pmfby.gov.in/",
+    "source_url": "https://pmfby.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "state",
+      "occupation",
+      "owns_agricultural_land",
+      "has_bank_account"
+    ],
+    "benefit_type": "insurance",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Insurance cover value depends on crop and sum insured; listed separately and not summed."
+  },
+  {
+    "id": "ayushman_pmjay",
+    "name_en": "Ayushman Bharat – PM-JAY",
+    "name_hi": "आयुष्मान भारत – प्रधानमंत्री जन आरोग्य योजना",
+    "category": "health",
+    "description_en": "World's largest health assurance scheme providing cashless secondary and tertiary hospital care to poor and vulnerable families.",
+    "description_hi": "गरीब और कमजोर परिवारों को अस्पताल में भर्ती होने पर कैशलेस इलाज की सुविधा देने वाली स्वास्थ्य बीमा योजना।",
+    "benefits": "Up to ₹5,00,000 per family per year for cashless hospitalization at empanelled hospitals.",
+    "eligibility_rules": [
+      {
+        "field": "is_bpl",
+        "operator": "==",
+        "value": true,
+        "label_en": "Listed as BPL / SECC-eligible vulnerable family (note: senior citizens 70+ also covered separately)",
+        "label_hi": "बीपीएल / एसईसीसी पात्र परिवार (नोट: 70+ वरिष्ठ नागरिकों के लिए अलग से भी कवरेज है)",
+        "needs_verification": true
+      },
+      {
+        "field": "annual_income",
+        "operator": "<=",
+        "value": 250000,
+        "label_en": "Indicative low household income (≤ ₹2.5 lakh; exact check uses SECC/state list)",
+        "label_hi": "अनुमानित कम पारिवारिक आय (≤ ₹2.5 लाख; सटीक जांच एसईसीसी/राज्य सूची से होती है)",
+        "needs_verification": true
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Ration Card / SECC family ID",
+        "name_hi": "राशन कार्ड / परिवार पहचान पत्र"
+      }
+    ],
+    "how_to_apply": [
+      "Check eligibility on beneficiary.nha.gov.in using your mobile number and Aadhaar/Ration Card.",
+      "Complete e-KYC online or at an Ayushman Mitra kiosk / CSC.",
+      "Download your Ayushman Card for cashless treatment."
+    ],
+    "apply_url": "https://beneficiary.nha.gov.in/",
+    "source_url": "https://pmjay.gov.in/",
+    "last_verified": "2026-12",
+    "needs_verification": true,
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "annual_income",
+      "is_bpl",
+      "family_size"
+    ],
+    "benefit_type": "insurance",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Cashless hospitalization cover (up to Rs 5L/year) is insurance, not direct income; listed separately and not summed."
+  },
+  {
+    "id": "pmay_gramin",
+    "name_en": "Pradhan Mantri Awas Yojana – Gramin (PMAY-G)",
+    "name_hi": "प्रधानमंत्री आवास योजना – ग्रामीण",
+    "category": "housing",
+    "description_en": "Provides financial assistance to houseless rural families and those living in kutcha or dilapidated houses to build a pucca house.",
+    "description_hi": "बेघर या कच्चे/जर्जर मकान में रहने वाले ग्रामीण परिवारों को पक्का घर बनाने के लिए आर्थिक सहायता।",
+    "benefits": "₹1.20 lakh (plain areas) or ₹1.30 lakh (hilly/difficult areas) plus toilet & MGNREGA support.",
+    "eligibility_rules": [
+      {
+        "field": "area_type",
+        "operator": "==",
+        "value": "rural",
+        "label_en": "Applicant must reside in a rural area",
+        "label_hi": "आवेदक ग्रामीण क्षेत्र का निवासी होना चाहिए"
+      },
+      {
+        "field": "owns_pucca_house",
+        "operator": "==",
+        "value": false,
+        "label_en": "Family must not own a pucca house anywhere in India",
+        "label_hi": "परिवार के पास भारत में कहीं भी पक्का मकान नहीं होना चाहिए"
+      },
+      {
+        "field": "is_bpl",
+        "operator": "==",
+        "value": true,
+        "label_en": "Belongs to SECC/Awaas+ priority deprived household",
+        "label_hi": "एसईसीसी/आवास+ प्राथमिकता श्रेणी का परिवार होना चाहिए",
+        "needs_verification": true
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Bank account passbook",
+        "name_hi": "बैंक खाता पासबुक"
+      },
+      {
+        "name_en": "Job card (MGNREGA), if available",
+        "name_hi": "मनरेगा जॉब कार्ड (यदि उपलब्ध हो)"
+      },
+      {
+        "name_en": "Affidavit of not owning a pucca house",
+        "name_hi": "पक्का घर न होने का शपथ पत्र"
+      }
+    ],
+    "how_to_apply": [
+      "Contact your Gram Panchayat or Block Development Office (BDO) to check inclusion in the Awaas+ list.",
+      "Submit Aadhaar, bank, and household details through the AwaasSoft/PMAY-G portal via local officials."
+    ],
+    "apply_url": "https://pmayg.nic.in/",
+    "source_url": "https://pmayg.nic.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "area_type",
+      "owns_pucca_house",
+      "is_bpl",
+      "has_bank_account"
+    ],
+    "benefit_type": "subsidy",
+    "estimated_annual_value": null,
+    "conflicts_with": [
+      {
+        "scheme_id": "pmay_urban",
+        "reason_en": "A family can receive housing assistance under either PMAY-Gramin (rural) or PMAY-Urban (urban), not both.",
+        "reason_hi": "एक परिवार को केवल ग्रामीण (PMAY-G) या शहरी (PMAY-U) आवास योजना का लाभ मिल सकता है, दोनों का नहीं।"
+      }
+    ],
+    "stackable_notes": "One-time housing grant (not recurring annual income); listed separately and not summed."
+  },
+  {
+    "id": "pmay_urban",
+    "name_en": "Pradhan Mantri Awas Yojana – Urban (PMAY-U)",
+    "name_hi": "प्रधानमंत्री आवास योजना – शहरी",
+    "category": "housing",
+    "description_en": "Supports EWS, LIG, and MIG urban households in acquiring or constructing a pucca house with interest subsidy or direct assistance.",
+    "description_hi": "शहरी ईडब्ल्यूएस, एलआईजी और एमआईजी परिवारों को पक्का घर खरीदने या बनाने में आर्थिक/ब्याज सब्सिडी सहायता।",
+    "benefits": "Financial assistance/interest subsidy depending on EWS/LIG/MIG category (check PMAY-U 2.0 guidelines).",
+    "eligibility_rules": [
+      {
+        "field": "area_type",
+        "operator": "==",
+        "value": "urban",
+        "label_en": "Applicant must reside in an urban area",
+        "label_hi": "आवेदक शहरी क्षेत्र का निवासी होना चाहिए"
+      },
+      {
+        "field": "owns_pucca_house",
+        "operator": "==",
+        "value": false,
+        "label_en": "Family must not own a pucca house anywhere in India",
+        "label_hi": "परिवार के पास भारत में कहीं भी पक्का मकान नहीं होना चाहिए"
+      },
+      {
+        "field": "annual_income",
+        "operator": "<=",
+        "value": 900000,
+        "label_en": "Annual household income ≤ ₹9 lakh (indicative PMAY-U 2.0 EWS/LIG/MIG cap)",
+        "label_hi": "वार्षिक पारिवारिक आय ≤ ₹9 लाख (पीएमएवाई-यू 2.0 ईडब्ल्यूएस/एलआईजी/एमआईजी सीमा)",
+        "needs_verification": true
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card of applicant and family",
+        "name_hi": "आवेदक और परिवार का आधार कार्ड"
+      },
+      {
+        "name_en": "Income proof / Income certificate",
+        "name_hi": "आय प्रमाण पत्र"
+      },
+      {
+        "name_en": "Bank account details",
+        "name_hi": "बैंक खाता विवरण"
+      },
+      {
+        "name_en": "Address proof",
+        "name_hi": "पता प्रमाण"
+      }
+    ],
+    "how_to_apply": [
+      "Visit pmay-urban.gov.in and select 'Apply for PMAY-U 2.0'.",
+      "Verify eligibility, complete Aadhaar authentication, and fill household details.",
+      "Track application status online using the generated ID."
+    ],
+    "apply_url": "https://pmay-urban.gov.in/",
+    "source_url": "https://pmay-urban.gov.in/",
+    "last_verified": "2026-12",
+    "needs_verification": true,
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "area_type",
+      "annual_income",
+      "owns_pucca_house",
+      "has_bank_account"
+    ],
+    "benefit_type": "subsidy",
+    "estimated_annual_value": null,
+    "conflicts_with": [
+      {
+        "scheme_id": "pmay_gramin",
+        "reason_en": "A family can receive housing assistance under either PMAY-Urban (urban) or PMAY-Gramin (rural), not both.",
+        "reason_hi": "एक परिवार को केवल शहरी (PMAY-U) या ग्रामीण (PMAY-G) आवास योजना का लाभ मिल सकता है, दोनों का नहीं।"
+      }
+    ],
+    "stackable_notes": "One-time housing subsidy/grant (not recurring annual income); listed separately and not summed."
+  },
+  {
+    "id": "sukanya_samriddhi",
+    "name_en": "Sukanya Samriddhi Yojana (SSY)",
+    "name_hi": "सुकन्या समृद्धि योजना",
+    "category": "women_child",
+    "description_en": "Government-backed small savings scheme for the girl child offering high tax-free interest to fund higher education and marriage.",
+    "description_hi": "बालिकाओं की उच्च शिक्षा और विवाह के लिए उच्च और कर-मुक्त ब्याज देने वाली सरकारी बचत योजना।",
+    "benefits": "High government-notified interest rate with Section 80C tax benefits; account matures after 21 years.",
+    "eligibility_rules": [
+      {
+        "field": "has_girl_child_under_10",
+        "operator": "==",
+        "value": true,
+        "label_en": "Parents/guardians must have a girl child below 10 years of age",
+        "label_hi": "माता-पिता/अभिभावक की बेटी की आयु 10 वर्ष से कम होनी चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Girl child's Birth Certificate",
+        "name_hi": "बालिका का जन्म प्रमाण पत्र"
+      },
+      {
+        "name_en": "Parent/guardian Aadhaar Card and PAN Card",
+        "name_hi": "माता-पिता/अभिभावक का आधार और पैन कार्ड"
+      },
+      {
+        "name_en": "Address proof",
+        "name_hi": "पता प्रमाण"
+      }
+    ],
+    "how_to_apply": [
+      "Visit your nearest Post Office or authorized bank branch.",
+      "Fill the Sukanya Samriddhi Account opening form with the girl's birth certificate.",
+      "Deposit a minimum of ₹250 to activate the account."
+    ],
+    "apply_url": "https://www.nsiindia.gov.in/",
+    "source_url": "https://www.nsiindia.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "state",
+      "has_girl_child_under_10",
+      "family_size"
+    ],
+    "benefit_type": "subsidy",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Interest/tax benefit depends on annual deposit amount; listed separately and not summed."
+  },
+  {
+    "id": "pm_ujjwala",
+    "name_en": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
+    "name_hi": "प्रधानमंत्री उज्ज्वला योजना 2.0",
+    "category": "women_child",
+    "description_en": "Provides deposit-free LPG cooking gas connections to adult women from poor households.",
+    "description_hi": "गरीब परिवारों की वयस्क महिलाओं को बिना डिपॉजिट के मुफ्त एलपीजी गैस कनेक्शन प्रदान करती है।",
+    "benefits": "Free LPG connection, first refill, and stove (plus ongoing cylinder subsidy as notified).",
+    "eligibility_rules": [
+      {
+        "field": "gender",
+        "operator": "==",
+        "value": "female",
+        "label_en": "Applicant must be an adult woman",
+        "label_hi": "आवेदक महिला होनी चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 18,
+        "label_en": "Minimum age 18 years",
+        "label_hi": "न्यूनतम आयु 18 वर्ष"
+      },
+      {
+        "field": "has_lpg_connection",
+        "operator": "==",
+        "value": false,
+        "label_en": "Household must not already have an LPG connection",
+        "label_hi": "घर में पहले से कोई एलपीजी कनेक्शन नहीं होना चाहिए"
+      },
+      {
+        "field": "is_bpl",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must belong to BPL / SECC / eligible poor household category",
+        "label_hi": "बीपीएल / एसईसीसी / पात्र गरीब परिवार श्रेणी से होना चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card (KYC)",
+        "name_hi": "आधार कार्ड (केवाईसी)"
+      },
+      {
+        "name_en": "Ration Card / BPL Certificate",
+        "name_hi": "राशन कार्ड / बीपीएल प्रमाण पत्र"
+      },
+      {
+        "name_en": "Bank account passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Visit pmuy.gov.in and click 'Apply for New Ujjwala 2.0 Connection'.",
+      "Choose your LPG distributor (Indane, Bharatgas, or HP Gas) and submit KYC documents.",
+      "Collect the connection after distributor verification."
+    ],
+    "apply_url": "https://www.pmuy.gov.in/",
+    "source_url": "https://www.pmuy.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "is_bpl",
+      "has_lpg_connection",
+      "has_bank_account"
+    ],
+    "benefit_type": "in_kind",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "In-kind LPG connection and periodic cylinder subsidy vary by usage and notification; listed separately and not summed."
+  },
+  {
+    "id": "atal_pension",
+    "name_en": "Atal Pension Yojana (APY)",
+    "name_hi": "अटल पेंशन योजना",
+    "category": "pension",
+    "description_en": "Guaranteed monthly pension scheme for unorganized sector workers aged 18–40 years, payable from age 60.",
+    "description_hi": "18 से 40 वर्ष के असंगठित क्षेत्र के कामगारों के लिए 60 वर्ष की आयु के बाद गारंटीकृत मासिक पेंशन योजना।",
+    "benefits": "Guaranteed pension of ₹1,000 to ₹5,000 per month starting at age 60.",
+    "eligibility_rules": [
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 18,
+        "label_en": "Minimum age 18 years",
+        "label_hi": "न्यूनतम आयु 18 वर्ष"
+      },
+      {
+        "field": "age",
+        "operator": "<=",
+        "value": 40,
+        "label_en": "Maximum entry age 40 years",
+        "label_hi": "अधिकतम प्रवेश आयु 40 वर्ष"
+      },
+      {
+        "field": "has_bank_account",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must have a savings bank account",
+        "label_hi": "बचत बैंक खाता होना आवश्यक है"
+      },
+      {
+        "field": "is_income_tax_payer",
+        "operator": "==",
+        "value": false,
+        "label_en": "Must not be an income tax payer (effective Oct 2022)",
+        "label_hi": "आयकर दाता नहीं होना चाहिए (अक्टूबर 2022 से लागू)"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Savings bank account number",
+        "name_hi": "बचत बैंक खाता संख्या"
+      },
+      {
+        "name_en": "Active mobile number",
+        "name_hi": "सक्रिय मोबाइल नंबर"
+      }
+    ],
+    "how_to_apply": [
+      "Visit your bank branch or use net banking / mobile banking to enroll in APY.",
+      "Choose your desired monthly pension amount (₹1,000 to ₹5,000).",
+      "Authorize auto-debit for monthly/quarterly/half-yearly contribution."
+    ],
+    "apply_url": "https://npscra.nsdl.co.in/scheme-details.php",
+    "source_url": "https://npscra.nsdl.co.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "has_bank_account",
+      "is_income_tax_payer"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Contributory pension payout starts at age 60 and depends on chosen slab (Rs 1,000-5,000/month); not summed for current annual benefit.",
+    "needs_verification": true
+  },
+  {
+    "id": "ignoaps_old_age",
+    "name_en": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+    "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
+    "category": "pension",
+    "description_en": "Non-contributory monthly pension for senior citizens belonging to Below Poverty Line (BPL) households.",
+    "description_hi": "गरीबी रेखा से नीचे (बीपीएल) परिवारों के वरिष्ठ नागरिकों के लिए मासिक वृद्धावस्था पेंशन।",
+    "benefits": "Central share ₹200/month (age 60–79) or ₹500/month (age 80+), often topped up by states.",
+    "eligibility_rules": [
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 60,
+        "label_en": "Applicant must be 60 years or older",
+        "label_hi": "आवेदक की आयु 60 वर्ष या अधिक होनी चाहिए"
+      },
+      {
+        "field": "is_bpl",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must belong to a BPL household",
+        "label_hi": "बीपीएल परिवार से संबंधित होना चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Age proof / Birth certificate / Voter ID",
+        "name_hi": "आयु प्रमाण पत्र / मतदाता पहचान पत्र"
+      },
+      {
+        "name_en": "BPL Card",
+        "name_hi": "बीपीएल कार्ड"
+      },
+      {
+        "name_en": "Bank passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Apply at your Gram Panchayat, Block Office, or Municipal Office.",
+      "You can also search and apply via your state's social welfare portal or UMANG app."
+    ],
+    "apply_url": "https://nsap.nic.in/",
+    "source_url": "https://nsap.nic.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "is_bpl",
+      "has_bank_account"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": 2400,
+    "conflicts_with": [
+      {
+        "scheme_id": "igndps_disability",
+        "reason_en": "Under NSAP rules, an individual generally cannot receive both Old Age Pension (IGNOAPS) and Disability Pension (IGNDPS) simultaneously — confirm with local office.",
+        "reason_hi": "NSAP नियमों के अनुसार सामान्यतः वृद्धावस्था पेंशन और विकलांगता पेंशन एक साथ नहीं ली जा सकती — स्थानीय कार्यालय में पुष्टि करें।"
+      }
+    ],
+    "stackable_notes": "Estimated central share baseline (Rs 200/month x 12 for age 60-79); state top-ups vary and should be verified locally."
+  },
+  {
+    "id": "pmkvy",
+    "name_en": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY 4.0)",
+    "name_hi": "प्रधानमंत्री कौशल विकास योजना 4.0",
+    "category": "skill_employment",
+    "description_en": "Free short-term skill training and certification program for Indian youth to improve employability.",
+    "description_hi": "भारतीय युवाओं के लिए रोजगार क्षमता बढ़ाने हेतु मुफ्त अल्पकालिक कौशल प्रशिक्षण और प्रमाणन योजना।",
+    "benefits": "Free industry-aligned training, government certification, and placement assistance.",
+    "eligibility_rules": [
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 15,
+        "label_en": "Age at least 15 years",
+        "label_hi": "आयु कम से कम 15 वर्ष"
+      },
+      {
+        "field": "age",
+        "operator": "<=",
+        "value": 45,
+        "label_en": "Age up to 45 years",
+        "label_hi": "आयु अधिकतम 45 वर्ष"
+      },
+      {
+        "field": "occupation",
+        "operator": "in",
+        "value": [
+          "unemployed",
+          "student",
+          "self_employed",
+          "labourer",
+          "artisan"
+        ],
+        "label_en": "Youth seeking skills/employment (school/college dropouts, unemployed, etc.)",
+        "label_hi": "कौशल/रोजगार की तलाश में युवा (बेरोजगार, छात्र, श्रमिक आदि)",
+        "needs_verification": true
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Educational qualification certificate (if any)",
+        "name_hi": "शैक्षिक योग्यता प्रमाण पत्र (यदि हो)"
+      },
+      {
+        "name_en": "Bank account details",
+        "name_hi": "बैंक खाता विवरण"
+      }
+    ],
+    "how_to_apply": [
+      "Visit skillindiadigital.gov.in and register with your mobile number and Aadhaar.",
+      "Browse available PMKVY courses near your location.",
+      "Enroll in a training center and complete certification."
+    ],
+    "apply_url": "https://www.skillindiadigital.gov.in/",
+    "source_url": "https://www.skillindiadigital.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "education",
+      "occupation"
+    ],
+    "benefit_type": "in_kind",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Free skill training and certification (non-cash benefit); listed separately and not summed."
+  },
+  {
+    "id": "pm_mudra",
+    "name_en": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "name_hi": "प्रधानमंत्री मुद्रा योजना",
+    "category": "skill_employment",
+    "description_en": "Collateral-free micro-enterprise loans (Shishu, Kishore, Tarun) to help small businesses, shops, and self-employed citizens grow.",
+    "description_hi": "छोटे व्यवसायों, दुकानदारों और स्व-नियोजित नागरिकों के लिए बिना गारंटी का व्यवसाय ऋण।",
+    "benefits": "Loans up to ₹50,000 (Shishu), ₹5 lakh (Kishore), ₹10 lakh (Tarun), and up to ₹20 lakh (Tarun Plus).",
+    "eligibility_rules": [
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 18,
+        "label_en": "Applicant must be at least 18 years old",
+        "label_hi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए"
+      },
+      {
+        "field": "occupation",
+        "operator": "in",
+        "value": [
+          "self_employed",
+          "artisan",
+          "unemployed",
+          "farmer"
+        ],
+        "label_en": "Starting or expanding a non-corporate small business/income-generating activity",
+        "label_hi": "गैर-कॉर्पोरेट छोटा व्यवसाय या स्वरोजगार शुरू/विस्तार करने वाले आवेदक"
+      },
+      {
+        "field": "has_bank_account",
+        "operator": "==",
+        "value": true,
+        "label_en": "Active bank account required",
+        "label_hi": "सक्रिय बैंक खाता आवश्यक है"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card and PAN Card",
+        "name_hi": "आधार कार्ड और पैन कार्ड"
+      },
+      {
+        "name_en": "Address proof",
+        "name_hi": "पता प्रमाण"
+      },
+      {
+        "name_en": "Simple business plan / quotation",
+        "name_hi": "व्यवसाय योजना / कोटेशन"
+      },
+      {
+        "name_en": "Bank account statements (if existing business)",
+        "name_hi": "बैंक स्टेटमेंट (यदि पुराना व्यवसाय है)"
+      }
+    ],
+    "how_to_apply": [
+      "Visit udyamimitra.in or your nearest public/private bank branch or MFI.",
+      "Select Shishu, Kishore, or Tarun category based on loan requirement.",
+      "Submit KYC and business quotation for bank appraisal."
+    ],
+    "apply_url": "https://www.mudra.org.in/",
+    "source_url": "https://www.mudra.org.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "occupation",
+      "has_bank_account"
+    ],
+    "benefit_type": "loan",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Repayable business loan (not a grant or annual income); listed separately and not summed."
+  },
+  {
+    "id": "nsp_post_matric_sc",
+    "name_en": "Post-Matric Scholarship for SC Students",
+    "name_hi": "अनुसूचित जाति (SC) छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+    "category": "scholarship",
+    "description_en": "Financial assistance for Scheduled Caste students studying at post-matriculation (Class 11+) or post-secondary stage.",
+    "description_hi": "कक्षा 11 और उससे आगे पढ़ने वाले अनुसूचित जाति के छात्रों के लिए वित्तीय सहायता।",
+    "benefits": "Compulsory non-refundable tuition fees reimbursement plus monthly academic allowance.",
+    "eligibility_rules": [
+      {
+        "field": "category",
+        "operator": "==",
+        "value": "sc",
+        "label_en": "Must belong to Scheduled Caste (SC) category",
+        "label_hi": "अनुसूचित जाति (SC) वर्ग से होना चाहिए"
+      },
+      {
+        "field": "is_student",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must be currently enrolled in Class 11 or higher",
+        "label_hi": "कक्षा 11 या उससे ऊपर में अध्ययनरत होना चाहिए"
+      },
+      {
+        "field": "annual_income",
+        "operator": "<=",
+        "value": 250000,
+        "label_en": "Annual family income must not exceed ₹2.5 lakh",
+        "label_hi": "वार्षिक पारिवारिक आय ₹2.5 लाख से अधिक नहीं होनी चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "SC Caste Certificate",
+        "name_hi": "अनुसूचित जाति प्रमाण पत्र"
+      },
+      {
+        "name_en": "Income Certificate",
+        "name_hi": "आय प्रमाण पत्र"
+      },
+      {
+        "name_en": "Previous year marksheet and fee receipt",
+        "name_hi": "पिछले वर्ष की अंकतालिका और फीस रसीद"
+      },
+      {
+        "name_en": "Bank passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Register on the National Scholarship Portal (scholarships.gov.in) using One-Time Registration (OTR).",
+      "Select the Post-Matric Scholarship for SC scheme for your state.",
+      "Upload documents and get verified by your institution."
+    ],
+    "apply_url": "https://scholarships.gov.in/",
+    "source_url": "https://scholarships.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "category",
+      "is_student",
+      "education",
+      "annual_income",
+      "has_bank_account"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": null,
+    "conflicts_with": [
+      {
+        "scheme_id": "nmms_scholarship",
+        "reason_en": "Students generally cannot hold two central government scholarships (e.g., Post-Matric SC and NMMS) in the same academic year — confirm on scholarships.gov.in.",
+        "reason_hi": "सामान्यतः छात्र एक ही शैक्षणिक वर्ष में दो केंद्रीय छात्रवृत्तियां (जैसे पोस्ट-मैट्रिक SC और NMMS) एक साथ नहीं ले सकते — scholarships.gov.in पर पुष्टि करें।"
+      }
+    ],
+    "stackable_notes": "Scholarship amount varies by course and hosteller/day-scholar status; verify exact amount on scholarships.gov.in.",
+    "needs_verification": true
+  },
+  {
+    "id": "nmms_scholarship",
+    "name_en": "National Means-cum-Merit Scholarship (NMMS)",
+    "name_hi": "राष्ट्रीय साधन सह योग्यता छात्रवृत्ति (NMMS)",
+    "category": "scholarship",
+    "description_en": "Scholarship for meritorious students from economically weaker families studying in Classes 9 to 12 to prevent school dropouts.",
+    "description_hi": "आर्थिक रूप से कमजोर परिवारों के मेधावी छात्रों (कक्षा 9 से 12) को पढ़ाई जारी रखने के लिए छात्रवृत्ति।",
+    "benefits": "₹12,000 per annum (₹1,000 per month) from Class 9 to Class 12.",
+    "eligibility_rules": [
+      {
+        "field": "is_student",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must be a regular student in a government/aided school",
+        "label_hi": "सरकारी या सहायता प्राप्त स्कूल में नियमित छात्र होना चाहिए"
+      },
+      {
+        "field": "age",
+        "operator": "<=",
+        "value": 19,
+        "label_en": "Typically Class 8–12 school-age student",
+        "label_hi": "सामान्यतः कक्षा 8–12 के स्कूल छात्र",
+        "needs_verification": true
+      },
+      {
+        "field": "annual_income",
+        "operator": "<=",
+        "value": 350000,
+        "label_en": "Parental annual income must not exceed ₹3.5 lakh",
+        "label_hi": "माता-पिता की वार्षिक आय ₹3.5 लाख से अधिक नहीं होनी चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Income Certificate",
+        "name_hi": "आय प्रमाण पत्र"
+      },
+      {
+        "name_en": "School marksheet and enrollment proof",
+        "name_hi": "स्कूल अंकतालिका और नामांकन प्रमाण"
+      },
+      {
+        "name_en": "Bank passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Appear for the state-level NMMS examination in Class 8.",
+      "Once selected, register and apply on scholarships.gov.in.",
+      "Renew annually through Classes 9–12 with school verification."
+    ],
+    "apply_url": "https://scholarships.gov.in/",
+    "source_url": "https://scholarships.gov.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "is_student",
+      "education",
+      "annual_income",
+      "has_bank_account"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": 12000,
+    "conflicts_with": [
+      {
+        "scheme_id": "nsp_post_matric_sc",
+        "reason_en": "Students generally cannot hold two central government scholarships (e.g., NMMS and Post-Matric SC) in the same academic year — confirm on scholarships.gov.in.",
+        "reason_hi": "सामान्यतः छात्र एक ही शैक्षणिक वर्ष में दो केंद्रीय छात्रवृत्तियां (जैसे NMMS और पोस्ट-मैट्रिक SC) एक साथ नहीं ले सकते — scholarships.gov.in पर पुष्टि करें।"
+      }
+    ],
+    "stackable_notes": "Estimated Rs 12,000/year (Rs 1,000/month) for selected Class 9-12 students."
+  },
+  {
+    "id": "igndps_disability",
+    "name_en": "Indira Gandhi National Disability Pension Scheme (IGNDPS)",
+    "name_hi": "इंदिरा गांधी राष्ट्रीय विकलांगता पेंशन योजना",
+    "category": "disability",
+    "description_en": "Monthly pension support for persons with severe or multiple disabilities belonging to Below Poverty Line (BPL) families.",
+    "description_hi": "बीपीएल परिवारों के गंभीर या बहु-विकलांगता वाले व्यक्तियों के लिए मासिक पेंशन सहायता।",
+    "benefits": "Central share ₹300/month (₹500/month for age 80+), often topped up by states.",
+    "eligibility_rules": [
+      {
+        "field": "has_disability",
+        "operator": "==",
+        "value": true,
+        "label_en": "Applicant must be a person with disability",
+        "label_hi": "आवेदक दिव्यांग व्यक्ति होना चाहिए"
+      },
+      {
+        "field": "disability_percentage",
+        "operator": ">=",
+        "value": 80,
+        "label_en": "Disability percentage ≥ 80% (or multiple disabilities)",
+        "label_hi": "दिव्यांगता प्रतिशत ≥ 80% (या बहु-विकलांगता)"
+      },
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 18,
+        "label_en": "Age 18 years or older",
+        "label_hi": "आयु 18 वर्ष या अधिक"
+      },
+      {
+        "field": "is_bpl",
+        "operator": "==",
+        "value": true,
+        "label_en": "Must belong to a BPL household",
+        "label_hi": "बीपीएल परिवार से होना चाहिए"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card",
+        "name_hi": "आधार कार्ड"
+      },
+      {
+        "name_en": "Disability Certificate / UDID Card",
+        "name_hi": "दिव्यांगता प्रमाण पत्र / यूडीआईडी कार्ड"
+      },
+      {
+        "name_en": "BPL Card",
+        "name_hi": "बीपीएल कार्ड"
+      },
+      {
+        "name_en": "Bank passbook",
+        "name_hi": "बैंक पासबुक"
+      }
+    ],
+    "how_to_apply": [
+      "Obtain a Disability Certificate or UDID card from a government hospital.",
+      "Apply at your Gram Panchayat, Block Office, or state social welfare portal."
+    ],
+    "apply_url": "https://nsap.nic.in/",
+    "source_url": "https://nsap.nic.in/",
+    "last_verified": "2026-12",
+    "form_fields": [
+      "name",
+      "age",
+      "state",
+      "has_disability",
+      "disability_percentage",
+      "is_bpl",
+      "has_bank_account"
+    ],
+    "benefit_type": "cash",
+    "estimated_annual_value": 3600,
+    "conflicts_with": [
+      {
+        "scheme_id": "ignoaps_old_age",
+        "reason_en": "Under NSAP rules, an individual generally cannot receive both Disability Pension (IGNDPS) and Old Age Pension (IGNOAPS) simultaneously — confirm with local office.",
+        "reason_hi": "NSAP नियमों के अनुसार सामान्यतः विकलांगता पेंशन और वृद्धावस्था पेंशन एक साथ नहीं ली जा सकती — स्थानीय कार्यालय में पुष्टि करें।"
+      }
+    ],
+    "stackable_notes": "Estimated central share baseline (Rs 300/month x 12 for age 18-79); state top-ups vary and should be verified locally."
+  },
+  {
+    "id": "stand_up_india",
+    "name_en": "Stand-Up India Scheme",
+    "name_hi": "स्टैंड-अप इंडिया योजना",
+    "category": "sc_st_obc_minority",
+    "description_en": "Facilitates bank loans between ₹10 lakh and ₹1 crore for SC/ST and women entrepreneurs setting up a greenfield enterprise.",
+    "description_hi": "एससी/एसटी और महिला उद्यमियों को नया व्यवसाय शुरू करने के लिए ₹10 लाख से ₹1 करोड़ तक का बैंक ऋण।",
+    "benefits": "Composite loan of ₹10 lakh to ₹1 crore for manufacturing, services, agri-allied, or trading sectors.",
+    "eligibility_rules": [
+      {
+        "field": "age",
+        "operator": ">=",
+        "value": 18,
+        "label_en": "Applicant must be at least 18 years old",
+        "label_hi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए"
+      },
+      {
+        "field": "category",
+        "operator": "in",
+        "value": [
+          "sc",
+          "st"
+        ],
+        "label_en": "Belongs to SC/ST category (note: women of all categories are also eligible — check official portal)",
+        "label_hi": "एससी/एसटी वर्ग से (नोट: सभी वर्गों की महिलाएं भी पात्र हैं — आधिकारिक पोर्टल देखें)",
+        "needs_verification": true
+      },
+      {
+        "field": "has_bank_account",
+        "operator": "==",
+        "value": true,
+        "label_en": "Active bank account required",
+        "label_hi": "सक्रिय बैंक खाता आवश्यक है"
+      }
+    ],
+    "required_documents": [
+      {
+        "name_en": "Aadhaar Card and PAN Card",
+        "name_hi": "आधार कार्ड और पैन कार्ड"
+      },
+      {
+        "name_en": "SC/ST Caste Certificate (if applicable)",
+        "name_hi": "एससी/एसटी जाति प्रमाण पत्र (यदि लागू हो)"
+      },
+      {
+        "name_en": "Project report / business plan",
+        "name_hi": "प्रोजेक्ट रिपोर्ट / व्यवसाय योजना"
+      },
+      {
+        "name_en": "Bank account statements",
+        "name_hi": "बैंक स्टेटमेंट"
+      }
+    ],
+    "how_to_apply": [
+      "Visit standupmitra.in and register as a new entrepreneur.",
+      "Fill in your business plan and preferred bank branch details.",
+      "Connect with the handholding agency or bank branch for loan sanction."
+    ],
+    "apply_url": "https://www.standupmitra.in/",
+    "source_url": "https://www.standupmitra.in/",
+    "last_verified": "2026-12",
+    "needs_verification": true,
+    "form_fields": [
+      "name",
+      "age",
+      "gender",
+      "state",
+      "category",
+      "occupation",
+      "has_bank_account"
+    ],
+    "benefit_type": "loan",
+    "estimated_annual_value": null,
+    "conflicts_with": [],
+    "stackable_notes": "Repayable enterprise loan (Rs 10L-1Cr, not a grant); listed separately and not summed."
+  }
+]

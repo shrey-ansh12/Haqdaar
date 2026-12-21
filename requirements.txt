@@ -1,0 +1,12 @@
+# Phase 1–7 dependencies (pinned)
+pydantic==2.13.4
+pytest==9.1.1
+streamlit==1.65.0
+python-dotenv==1.2.2
+anthropic==0.49.0
+reportlab==5.0.1
+pypdf==6.18.0
+gTTS==2.5.4
+
+# Optional STT (install for local microphone transcription with Hindi support)
+# faster-whisper==1.1.1

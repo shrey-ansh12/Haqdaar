@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "description": "32 Hindi, English, and Hinglish sample user messages with expected extracted UserProfile fields.",
+    "important_notice": "Evaluates core.agent.extract_profile_fallback (deterministic offline extractor). For live Claude evaluation, pass --live if ANTHROPIC_API_KEY is set."
+  },
+  "cases": [
+    { "id": "e01", "lang": "hinglish", "text": "Main 19 saal ki ladki hoon, UP se, SC category, student hoon aur income 2 lakh hai.", "expected": { "age": 19, "gender": "female", "state": "Uttar Pradesh", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 200000.0 } },
+    { "id": "e02", "lang": "en", "text": "I am a 42 year old farmer from Bihar. I own agricultural land, have a bank account, BPL card, and I do not pay income tax.", "expected": { "age": 42, "occupation": "farmer", "state": "Bihar", "owns_agricultural_land": true, "has_bank_account": true, "is_bpl": true, "is_income_tax_payer": false } },
+    { "id": "e03", "lang": "hinglish", "text": "Meri umar 65 saal hai, main Rajasthan ke gaon mein rehta hoon, BPL card hai aur income 80000 hai.", "expected": { "age": 65, "state": "Rajasthan", "area_type": "rural", "is_bpl": true, "annual_income": 80000.0 } },
+    { "id": "e04", "lang": "hi", "text": "मैं 22 साल की छात्रा हूँ, उत्तर प्रदेश से, एससी वर्ग नहीं ओबीसी से।", "expected": { "age": 22, "gender": "female", "state": "Uttar Pradesh", "occupation": "student", "is_student": true } },
+    { "id": "e05", "lang": "hi", "text": "मेरी उम्र 45 साल है, मैं बिहार के गांव से किसान हूँ। मेरे पास बैंक खाता है और बीपीएल कार्ड है।", "expected": { "age": 45, "state": "Bihar", "area_type": "rural", "occupation": "farmer", "has_bank_account": true, "is_bpl": true } },
+    { "id": "e06", "lang": "en", "text": "30 year old male from Maharashtra, urban city, self employed, annual income 5 lakh.", "expected": { "age": 30, "gender": "male", "state": "Maharashtra", "area_type": "urban", "occupation": "self_employed", "annual_income": 500000.0 } },
+    { "id": "e07", "lang": "hinglish", "text": "Main 28 saal ka ladka hoon, MP se, OBC category, berojgar hoon aur bank khata hai.", "expected": { "age": 28, "gender": "male", "state": "Madhya Pradesh", "category": "obc", "occupation": "unemployed", "has_bank_account": true } },
+    { "id": "e08", "lang": "en", "text": "I am a 35 year old woman from Jharkhand, BPL card holder, and I have no LPG gas connection.", "expected": { "age": 35, "gender": "female", "state": "Jharkhand", "is_bpl": true, "has_lpg_connection": false } },
+    { "id": "e09", "lang": "hinglish", "text": "Meri 6 saal ki beti hai, main Haryana se hoon aur bank account hai.", "expected": { "has_girl_child_under_10": true, "state": "Haryana", "has_bank_account": true } },
+    { "id": "e10", "lang": "hi", "text": "मैं 32 साल की महिला हूँ, राजस्थान से, घर में गैस नहीं है और बीपीएल कार्ड है।", "expected": { "age": 32, "gender": "female", "state": "Rajasthan", "has_lpg_connection": false, "is_bpl": true } },
+    { "id": "e11", "lang": "en", "text": "I have 80% disability, age 27, BPL card, from Gujarat.", "expected": { "has_disability": true, "disability_percentage": 80.0, "age": 27, "is_bpl": true, "state": "Gujarat" } },
+    { "id": "e12", "lang": "hi", "text": "मैं 40 साल का दिव्यांग व्यक्ति हूँ, 85% विकलांगता है, बीपीएल कार्ड है।", "expected": { "age": 40, "has_disability": true, "disability_percentage": 85.0, "is_bpl": true } },
+    { "id": "e13", "lang": "en", "text": "Rural farmer in Odisha, age 50, annual income 1.5 lakh, no pucca house.", "expected": { "area_type": "rural", "occupation": "farmer", "state": "Odisha", "age": 50, "annual_income": 150000.0, "owns_pucca_house": false } },
+    { "id": "e14", "lang": "hinglish", "text": "Main Delhi ke shehar mein rehta hoon, meri dukan hai, age 33, income 3.5 lakh.", "expected": { "state": "Delhi", "area_type": "urban", "occupation": "self_employed", "age": 33, "annual_income": 350000.0 } },
+    { "id": "e15", "lang": "en", "text": "ST category female entrepreneur from Assam, 29 years old, have bank account.", "expected": { "category": "st", "gender": "female", "state": "Assam", "age": 29, "has_bank_account": true } },
+    { "id": "e16", "lang": "hinglish", "text": "Humare paas kaccha makan hai, gaon se hoon, Bihar, BPL hai.", "expected": { "owns_pucca_house": false, "area_type": "rural", "state": "Bihar", "is_bpl": true } },
+    { "id": "e17", "lang": "en", "text": "I am a 17 year old college student from Kerala, general category, income 2.5 lakh.", "expected": { "age": 17, "occupation": "student", "is_student": true, "state": "Kerala", "category": "general", "annual_income": 250000.0 } },
+    { "id": "e18", "lang": "hi", "text": "मैं 38 साल का मजदूर हूँ, मध्य प्रदेश से, कच्चा मकान है।", "expected": { "age": 38, "occupation": "labourer", "state": "Madhya Pradesh", "owns_pucca_house": false } },
+    { "id": "e19", "lang": "en", "text": "Artisan from Punjab, age 44, OBC category, bank account yes.", "expected": { "occupation": "artisan", "state": "Punjab", "age": 44, "category": "obc", "has_bank_account": true } },
+    { "id": "e20", "lang": "hinglish", "text": "Main 36 saal ka kisan hoon, zameen hai par tax nahi bharta.", "expected": { "age": 36, "occupation": "farmer", "owns_agricultural_land": true, "is_income_tax_payer": false } },
+    { "id": "e21", "lang": "en", "text": "Age 62 male from Tamil Nadu, BPL card, no bank account.", "expected": { "age": 62, "gender": "male", "state": "Tamil Nadu", "is_bpl": true, "has_bank_account": false } },
+    { "id": "e22", "lang": "en", "text": "Minority student in West Bengal, 18 yrs, female, income 1.8 lakh.", "expected": { "category": "minority", "occupation": "student", "is_student": true, "state": "West Bengal", "age": 18, "gender": "female", "annual_income": 180000.0 } },
+    { "id": "e23", "lang": "hinglish", "text": "Meri umar 26 saal hai, Uttarakhand se, EWS category, unemployed hoon.", "expected": { "age": 26, "state": "Uttarakhand", "category": "ews", "occupation": "unemployed" } },
+    { "id": "e24", "lang": "en", "text": "40 years old man from Karnataka, farmer, I pay income tax.", "expected": { "age": 40, "gender": "male", "state": "Karnataka", "occupation": "farmer", "is_income_tax_payer": true } },
+    { "id": "e25", "lang": "hi", "text": "मैं 25 साल का लड़का हूँ, यूपी से, दुकान है और सालाना आय 4 लाख है।", "expected": { "age": 25, "gender": "male", "state": "Uttar Pradesh", "occupation": "self_employed", "annual_income": 400000.0 } },
+    { "id": "e26", "lang": "en", "text": "I live in a village in Chhattisgarh, age 55, no land, labourer.", "expected": { "area_type": "rural", "state": "Chhattisgarh", "age": 55, "owns_agricultural_land": false, "occupation": "labourer" } },
+    { "id": "e27", "lang": "hinglish", "text": "Main 31 saal ki mahila hoon, pucca house hai, urban area Telangana.", "expected": { "age": 31, "gender": "female", "owns_pucca_house": true, "area_type": "urban", "state": "Telangana" } },
+    { "id": "e28", "lang": "en", "text": "21 year old student from Andhra Pradesh, SC category, income 280000.", "expected": { "age": 21, "occupation": "student", "is_student": true, "state": "Andhra Pradesh", "category": "sc", "annual_income": 280000.0 } },
+    { "id": "e29", "lang": "hinglish", "text": "Mera naam Ramesh hai, 48 saal ka kisan, bank nahi hai.", "expected": { "age": 48, "occupation": "farmer", "has_bank_account": false } },
+    { "id": "e30", "lang": "en", "text": "Female, 30 years old, from Gujarat, I have a 4 year old daughter.", "expected": { "gender": "female", "age": 30, "state": "Gujarat", "has_girl_child_under_10": true } },
+    { "id": "e31", "lang": "hi", "text": "मेरी उम्र 60 साल है, मैं गुजरात के शहर में रहता हूँ, बीपीएल नहीं है।", "expected": { "age": 60, "state": "Gujarat", "area_type": "urban", "is_bpl": false } },
+    { "id": "e32", "lang": "en", "text": "Unemployed youth, 23 yo, rural Bihar, OBC, bank account available.", "expected": { "occupation": "unemployed", "age": 23, "area_type": "rural", "state": "Bihar", "category": "obc", "has_bank_account": true } }
+  ]
+}

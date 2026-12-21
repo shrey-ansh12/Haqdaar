@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "description": "42 diverse citizen profiles for independent evaluation of YojanaMitra's deterministic eligibility engine.",
+    "important_notice": "Expected labels are hand-derived from documented scheme rules in data/schemes.json and must be reviewed by a team member against official sources (myscheme.gov.in and respective ministry portals) before real-world use. Do NOT generate these labels by running core/eligibility.py."
+  },
+  "profiles": [
+    {
+      "id": "p01_farmer_eligible_full",
+      "description": "Small landowning farmer, non-taxpayer, bank account, BPL, rural Bihar",
+      "profile": { "age": 42, "gender": "male", "state": "Bihar", "area_type": "rural", "occupation": "farmer", "owns_agricultural_land": true, "is_income_tax_payer": false, "has_bank_account": true, "is_bpl": true, "owns_pucca_house": false, "annual_income": 120000 },
+      "expected": { "pm_kisan": "eligible", "pmfby": "eligible", "ayushman_pmjay": "eligible", "pmay_gramin": "eligible", "pmay_urban": "not_eligible", "pm_mudra": "eligible", "ignoaps_old_age": "not_eligible" }
+    },
+    {
+      "id": "p02_farmer_tax_payer",
+      "description": "Farmer who pays income tax (ineligible for PM-KISAN & APY)",
+      "profile": { "age": 38, "gender": "male", "state": "Punjab", "area_type": "rural", "occupation": "farmer", "owns_agricultural_land": true, "is_income_tax_payer": true, "has_bank_account": true, "annual_income": 800000 },
+      "expected": { "pm_kisan": "not_eligible", "pmfby": "eligible", "atal_pension": "not_eligible", "ayushman_pmjay": "not_eligible" }
+    },
+    {
+      "id": "p03_farmer_landless",
+      "description": "Tenant farmer without own agricultural land (ineligible for PM-KISAN, eligible for PMFBY)",
+      "profile": { "age": 35, "gender": "male", "state": "Madhya Pradesh", "area_type": "rural", "occupation": "farmer", "owns_agricultural_land": false, "is_income_tax_payer": false, "has_bank_account": true },
+      "expected": { "pm_kisan": "not_eligible", "pmfby": "eligible", "atal_pension": "eligible" }
+    },
+    {
+      "id": "p04_farmer_missing_tax",
+      "description": "Farmer with land but income tax status unknown",
+      "profile": { "age": 45, "gender": "male", "state": "Uttar Pradesh", "occupation": "farmer", "owns_agricultural_land": true, "has_bank_account": true },
+      "expected": { "pm_kisan": "maybe", "pmfby": "eligible", "atal_pension": "not_eligible" }
+    },
+    {
+      "id": "p05_farmer_no_bank",
+      "description": "Farmer without bank account",
+      "profile": { "age": 30, "gender": "female", "state": "Odisha", "occupation": "farmer", "owns_agricultural_land": true, "is_income_tax_payer": false, "has_bank_account": false },
+      "expected": { "pm_kisan": "eligible", "pmfby": "not_eligible", "pm_mudra": "not_eligible", "atal_pension": "not_eligible" }
+    },
+    {
+      "id": "p06_student_sc_under_limit",
+      "description": "19yo SC girl student, income 2L (UP)",
+      "profile": { "age": 19, "gender": "female", "state": "Uttar Pradesh", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 200000, "has_bank_account": true },
+      "expected": { "nsp_post_matric_sc": "eligible", "nmms_scholarship": "eligible", "pmkvy": "eligible", "stand_up_india": "eligible", "pm_kisan": "not_eligible" }
+    },
+    {
+      "id": "p07_student_sc_exact_250k",
+      "description": "SC student at exact 2.5L boundary (<= 250000 should be eligible)",
+      "profile": { "age": 18, "gender": "male", "state": "Rajasthan", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 250000 },
+      "expected": { "nsp_post_matric_sc": "eligible", "nmms_scholarship": "eligible", "pmkvy": "eligible" }
+    },
+    {
+      "id": "p08_student_sc_over_250k",
+      "description": "SC student with 2.8L income (above 2.5L for SC, below 3.5L for NMMS)",
+      "profile": { "age": 17, "gender": "female", "state": "Maharashtra", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 280000 },
+      "expected": { "nsp_post_matric_sc": "not_eligible", "nmms_scholarship": "eligible", "pmkvy": "eligible" }
+    },
+    {
+      "id": "p09_student_sc_over_350k",
+      "description": "SC student with 4L income (above both scholarship limits)",
+      "profile": { "age": 18, "gender": "male", "state": "Karnataka", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 400000 },
+      "expected": { "nsp_post_matric_sc": "not_eligible", "nmms_scholarship": "not_eligible", "pmkvy": "eligible" }
+    },
+    {
+      "id": "p10_student_general_low_inc",
+      "description": "16yo General category student, income 1.5L",
+      "profile": { "age": 16, "gender": "female", "state": "Gujarat", "category": "general", "occupation": "student", "is_student": true, "annual_income": 150000 },
+      "expected": { "nsp_post_matric_sc": "not_eligible", "nmms_scholarship": "eligible", "pmkvy": "eligible", "stand_up_india": "not_eligible" }
+    },
+    {
+      "id": "p11_student_obc_age_20",
+      "description": "20yo OBC college student (over NMMS age 19 rule)",
+      "profile": { "age": 20, "gender": "male", "state": "Bihar", "category": "obc", "occupation": "student", "is_student": true, "annual_income": 180000 },
+      "expected": { "nsp_post_matric_sc": "not_eligible", "nmms_scholarship": "not_eligible", "pmkvy": "eligible" }
+    },
+    {
+      "id": "p12_student_age_14",
+      "description": "14yo student (below PMKVY min age 15)",
+      "profile": { "age": 14, "gender": "female", "state": "Kerala", "category": "sc", "occupation": "student", "is_student": true, "annual_income": 120000 },
+      "expected": { "pmkvy": "not_eligible", "nmms_scholarship": "eligible", "nsp_post_matric_sc": "eligible" }
+    },
+    {
+      "id": "p13_student_missing_income",
+      "description": "SC student with unknown income",
+      "profile": { "age": 18, "gender": "male", "state": "West Bengal", "category": "sc", "occupation": "student", "is_student": true },
+      "expected": { "nsp_post_matric_sc": "maybe", "nmms_scholarship": "maybe", "pmkvy": "eligible" }
+    },
+    {
+      "id": "p14_woman_bpl_no_lpg",
+      "description": "Adult BPL woman without LPG connection",
+      "profile": { "age": 32, "gender": "female", "state": "Jharkhand", "area_type": "rural", "is_bpl": true, "has_lpg_connection": false, "annual_income": 90000, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "pm_ujjwala": "eligible", "ayushman_pmjay": "eligible", "atal_pension": "eligible" }
+    },
+    {
+      "id": "p15_woman_bpl_has_lpg",
+      "description": "Adult BPL woman who already has LPG connection",
+      "profile": { "age": 35, "gender": "female", "state": "Assam", "is_bpl": true, "has_lpg_connection": true, "annual_income": 100000 },
+      "expected": { "pm_ujjwala": "not_eligible", "ayushman_pmjay": "eligible" }
+    },
+    {
+      "id": "p16_woman_minor_bpl_no_lpg",
+      "description": "17yo girl (under 18 for Ujjwala)",
+      "profile": { "age": 17, "gender": "female", "state": "Bihar", "is_bpl": true, "has_lpg_connection": false },
+      "expected": { "pm_ujjwala": "not_eligible", "atal_pension": "not_eligible" }
+    },
+    {
+      "id": "p17_male_bpl_no_lpg",
+      "description": "Adult male without LPG (Ujjwala is female-only)",
+      "profile": { "age": 40, "gender": "male", "state": "Uttar Pradesh", "is_bpl": true, "has_lpg_connection": false },
+      "expected": { "pm_ujjwala": "not_eligible" }
+    },
+    {
+      "id": "p18_parent_girl_under_10",
+      "description": "Parent with daughter under 10 years",
+      "profile": { "age": 34, "gender": "male", "state": "Haryana", "has_girl_child_under_10": true, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "sukanya_samriddhi": "eligible", "atal_pension": "eligible" }
+    },
+    {
+      "id": "p19_parent_no_girl_under_10",
+      "description": "Citizen without girl child under 10",
+      "profile": { "age": 28, "gender": "female", "state": "Delhi", "has_girl_child_under_10": false },
+      "expected": { "sukanya_samriddhi": "not_eligible" }
+    },
+    {
+      "id": "p20_senior_60_bpl",
+      "description": "Exact age 60 BPL senior citizen",
+      "profile": { "age": 60, "gender": "male", "state": "Rajasthan", "area_type": "rural", "is_bpl": true, "annual_income": 80000 },
+      "expected": { "ignoaps_old_age": "eligible", "ayushman_pmjay": "eligible", "atal_pension": "not_eligible", "pmkvy": "not_eligible" }
+    },
+    {
+      "id": "p21_senior_59_bpl",
+      "description": "Age 59 BPL (1 year below IGNOAPS)",
+      "profile": { "age": 59, "gender": "female", "state": "Chhattisgarh", "is_bpl": true, "annual_income": 70000 },
+      "expected": { "ignoaps_old_age": "not_eligible", "ayushman_pmjay": "eligible" }
+    },
+    {
+      "id": "p22_senior_65_non_bpl",
+      "description": "65yo non-BPL citizen",
+      "profile": { "age": 65, "gender": "male", "state": "Tamil Nadu", "is_bpl": false, "annual_income": 450000 },
+      "expected": { "ignoaps_old_age": "not_eligible", "ayushman_pmjay": "not_eligible" }
+    },
+    {
+      "id": "p23_senior_65_bpl_disabled_80",
+      "description": "65yo BPL citizen with 80% disability (both IGNOAPS & IGNDPS eligible -> stacking conflict test)",
+      "profile": { "age": 65, "gender": "female", "state": "Uttar Pradesh", "is_bpl": true, "has_disability": true, "disability_percentage": 80, "annual_income": 60000 },
+      "expected": { "ignoaps_old_age": "eligible", "igndps_disability": "eligible", "ayushman_pmjay": "eligible" }
+    },
+    {
+      "id": "p24_disabled_79_pct",
+      "description": "30yo BPL person with 79% disability (just under 80% rule)",
+      "profile": { "age": 30, "gender": "male", "state": "Bihar", "is_bpl": true, "has_disability": true, "disability_percentage": 79 },
+      "expected": { "igndps_disability": "not_eligible" }
+    },
+    {
+      "id": "p25_disabled_85_pct_non_bpl",
+      "description": "28yo non-BPL person with 85% disability",
+      "profile": { "age": 28, "gender": "female", "state": "Punjab", "is_bpl": false, "has_disability": true, "disability_percentage": 85 },
+      "expected": { "igndps_disability": "not_eligible" }
+    },
+    {
+      "id": "p26_disabled_17_bpl_90_pct",
+      "description": "17yo BPL teen with 90% disability (under age 18)",
+      "profile": { "age": 17, "gender": "male", "state": "Odisha", "is_bpl": true, "has_disability": true, "disability_percentage": 90 },
+      "expected": { "igndps_disability": "not_eligible" }
+    },
+    {
+      "id": "p27_disabled_missing_pct",
+      "description": "25yo BPL person with disability but percentage unknown",
+      "profile": { "age": 25, "gender": "male", "state": "Gujarat", "is_bpl": true, "has_disability": true },
+      "expected": { "igndps_disability": "maybe" }
+    },
+    {
+      "id": "p28_housing_rural_kutcha_bpl",
+      "description": "Rural BPL family with no pucca house",
+      "profile": { "age": 36, "state": "Bihar", "area_type": "rural", "owns_pucca_house": false, "is_bpl": true, "annual_income": 110000 },
+      "expected": { "pmay_gramin": "eligible", "pmay_urban": "not_eligible", "ayushman_pmjay": "eligible" }
+    },
+    {
+      "id": "p29_housing_rural_pucca",
+      "description": "Rural BPL family that already owns pucca house",
+      "profile": { "age": 36, "state": "Bihar", "area_type": "rural", "owns_pucca_house": true, "is_bpl": true },
+      "expected": { "pmay_gramin": "not_eligible", "pmay_urban": "not_eligible" }
+    },
+    {
+      "id": "p30_housing_urban_900k",
+      "description": "Urban family with exact 9L income and no pucca house",
+      "profile": { "age": 33, "state": "Maharashtra", "area_type": "urban", "owns_pucca_house": false, "annual_income": 900000 },
+      "expected": { "pmay_urban": "eligible", "pmay_gramin": "not_eligible" }
+    },
+    {
+      "id": "p31_housing_urban_950k",
+      "description": "Urban family with 9.5L income (above 9L cap)",
+      "profile": { "age": 33, "state": "Delhi", "area_type": "urban", "owns_pucca_house": false, "annual_income": 950000 },
+      "expected": { "pmay_urban": "not_eligible", "pmay_gramin": "not_eligible" }
+    },
+    {
+      "id": "p32_apy_exact_18",
+      "description": "18yo non-taxpayer with bank account",
+      "profile": { "age": 18, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "atal_pension": "eligible" }
+    },
+    {
+      "id": "p33_apy_exact_40",
+      "description": "40yo non-taxpayer with bank account",
+      "profile": { "age": 40, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "atal_pension": "eligible" }
+    },
+    {
+      "id": "p34_apy_41",
+      "description": "41yo non-taxpayer (1 year above APY entry limit)",
+      "profile": { "age": 41, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "atal_pension": "not_eligible" }
+    },
+    {
+      "id": "p35_self_employed_st_entrepreneur",
+      "description": "29yo ST self-employed entrepreneur with bank account",
+      "profile": { "age": 29, "gender": "female", "state": "Jharkhand", "category": "st", "occupation": "self_employed", "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "pm_mudra": "eligible", "stand_up_india": "eligible", "pmkvy": "eligible", "atal_pension": "eligible" }
+    },
+    {
+      "id": "p36_unemployed_youth_general",
+      "description": "24yo unemployed general youth with bank account",
+      "profile": { "age": 24, "gender": "male", "state": "Uttarakhand", "category": "general", "occupation": "unemployed", "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "pmkvy": "eligible", "pm_mudra": "eligible", "stand_up_india": "not_eligible", "atal_pension": "eligible" }
+    },
+    {
+      "id": "p37_artisan_45",
+      "description": "45yo artisan (upper boundary of PMKVY)",
+      "profile": { "age": 45, "occupation": "artisan", "has_bank_account": true, "category": "obc" },
+      "expected": { "pmkvy": "eligible", "pm_mudra": "eligible", "atal_pension": "not_eligible" }
+    },
+    {
+      "id": "p38_artisan_46",
+      "description": "46yo artisan (1 year above PMKVY limit)",
+      "profile": { "age": 46, "occupation": "artisan", "has_bank_account": true },
+      "expected": { "pmkvy": "not_eligible", "pm_mudra": "eligible" }
+    },
+    {
+      "id": "p39_salaried_high_income",
+      "description": "30yo salaried taxpayer with pucca house and LPG",
+      "profile": { "age": 30, "gender": "male", "state": "Telangana", "area_type": "urban", "occupation": "salaried", "category": "general", "annual_income": 1200000, "is_income_tax_payer": true, "is_bpl": false, "owns_pucca_house": true, "has_lpg_connection": true, "has_bank_account": true, "is_student": false, "has_girl_child_under_10": false, "has_disability": false },
+      "expected": { "pm_kisan": "not_eligible", "ayushman_pmjay": "not_eligible", "pmay_urban": "not_eligible", "pm_ujjwala": "not_eligible", "atal_pension": "not_eligible", "pm_mudra": "not_eligible", "stand_up_india": "not_eligible", "sukanya_samriddhi": "not_eligible" }
+    },
+    {
+      "id": "p40_labourer_rural_bpl",
+      "description": "38yo rural BPL labourer without pucca house",
+      "profile": { "age": 38, "gender": "male", "state": "Madhya Pradesh", "area_type": "rural", "occupation": "labourer", "is_bpl": true, "owns_pucca_house": false, "annual_income": 95000, "has_bank_account": true, "is_income_tax_payer": false },
+      "expected": { "pmkvy": "eligible", "ayushman_pmjay": "eligible", "pmay_gramin": "eligible", "atal_pension": "eligible", "pm_kisan": "not_eligible" }
+    },
+    {
+      "id": "p41_empty_profile",
+      "description": "Completely empty profile (all schemes must be maybe)",
+      "profile": {},
+      "expected": { "pm_kisan": "maybe", "ayushman_pmjay": "maybe", "pm_ujjwala": "maybe", "atal_pension": "maybe", "nsp_post_matric_sc": "maybe", "igndps_disability": "maybe" }
+    },
+    {
+      "id": "p42_minority_student_female",
+      "description": "18yo minority girl student from West Bengal",
+      "profile": { "age": 18, "gender": "female", "state": "West Bengal", "category": "minority", "occupation": "student", "is_student": true, "annual_income": 180000, "has_bank_account": true },
+      "expected": { "nmms_scholarship": "eligible", "nsp_post_matric_sc": "not_eligible", "pmkvy": "eligible", "stand_up_india": "not_eligible" }
+    }
+  ]
+}
